@@ -1,10 +1,10 @@
 # AuraShell Website
 
-Landing page for [AuraShell](https://github.com/Iajensen222222/AuraShell) — a Windows 11 customization suite.
+Landing page for [AuraShell](https://github.com/Iajensen222222/AuraShell) — full-desktop theme packs for Windows 11 (in development).
 
 **Live:** https://iajensen222222.github.io/AuraShell-Website/
 
-Built with [Astro](https://astro.build/) (TypeScript, static output). Fluent-inspired design, dark/light theming, no client-side framework.
+Built with [Astro](https://astro.build/) (TypeScript, static output). Dark "Eclipse" design matching the app and its eclipse-ring icon, no client-side framework.
 
 ---
 
@@ -12,7 +12,7 @@ Built with [Astro](https://astro.build/) (TypeScript, static output). Fluent-ins
 
 | Path | Purpose |
 |---|---|
-| `/` | Hero, features, demo video slot, screenshots gallery, system requirements |
+| `/` | Hero with an in-browser desktop demo of each pack's cursor and click effect, pack gallery, what a pack changes, how it works, restore, roadmap, FAQ |
 | `/privacy-policy` | Canonical privacy URL referenced by the winget manifest. **Do not break this URL.** |
 | `/changelog` | Release history (synced from `src/content/releases/`) |
 

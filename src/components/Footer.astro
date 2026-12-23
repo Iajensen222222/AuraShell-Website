@@ -8,16 +8,18 @@ const licenseURL = 'https://github.com/Iajensen222222/AuraShell/blob/main/LICENS
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-brand">
+      <img src={`${base}/aurashell-icon-256.png`} width="40" height="40" alt="" />
       <span class="brand-name">AuraShell</span>
-      <p class="brand-tagline">Customize every pixel of Windows 11.</p>
+      <p class="brand-tagline">Theme packs for your whole Windows desktop. In development.</p>
     </div>
 
     <nav class="footer-nav" aria-label="Footer">
       <div class="footer-col">
         <h3 class="footer-heading">Product</h3>
         <ul>
-          <li><a href={`${base}/#features`}>Features</a></li>
-          <li><a href={`${base}/#download`}>Download</a></li>
+          <li><a href={`${base}/#packs`}>Packs</a></li>
+          <li><a href={`${base}/#how`}>How it works</a></li>
+          <li><a href={`${base}/#roadmap`}>Roadmap</a></li>
           <li><a href={`${base}/changelog`}>Changelog</a></li>
         </ul>
       </div>
@@ -25,7 +27,6 @@ const licenseURL = 'https://github.com/Iajensen222222/AuraShell/blob/main/LICENS
         <h3 class="footer-heading">Community</h3>
         <ul>
           <li><a href={githubURL} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href={`${githubURL}/discussions`} target="_blank" rel="noopener noreferrer">Discussions</a></li>
           <li><a href={`${githubURL}/issues`} target="_blank" rel="noopener noreferrer">Report a bug</a></li>
         </ul>
       </div>
@@ -34,23 +35,24 @@ const licenseURL = 'https://github.com/Iajensen222222/AuraShell/blob/main/LICENS
         <ul>
           <li><a href={`${base}/privacy-policy`}>Privacy policy</a></li>
           <li><a href={licenseURL} target="_blank" rel="noopener noreferrer">MIT license</a></li>
-          <li><a href={`${githubURL}/security/policy`} target="_blank" rel="noopener noreferrer">Security</a></li>
         </ul>
       </div>
     </nav>
   </div>
   <div class="container footer-bottom">
-    <p>© {year} iajen. Free and open source. No telemetry.</p>
+    <p>© {year} iajen. Open source under the MIT license. Pack art shown here is original.</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin-top: var(--space-16);
     border-top: 1px solid var(--color-border);
-    background-color: var(--color-surface);
-    backdrop-filter: var(--blur-acrylic);
-    -webkit-backdrop-filter: var(--blur-acrylic);
+    background-color: var(--color-bg-deep);
+  }
+
+  .footer-brand img {
+    border-radius: 10px;
+    margin-bottom: var(--space-3);
   }
 
   .footer-inner {
@@ -64,6 +66,7 @@ const licenseURL = 'https://github.com/Iajensen222222/AuraShell/blob/main/LICENS
   .footer-brand .brand-name {
     display: block;
     font-size: 18px;
+    font-family: var(--font-display);
     font-weight: var(--fw-semibold);
     color: var(--color-text);
     margin-bottom: var(--space-2);
@@ -86,8 +89,6 @@ const licenseURL = 'https://github.com/Iajensen222222/AuraShell/blob/main/LICENS
     font-weight: var(--fw-semibold);
     color: var(--color-text);
     margin-bottom: var(--space-3);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   .footer-col ul {

@@ -1,0 +1,146 @@
+---
+const ways = [
+  'The Restore button in the app',
+  'Ctrl+Alt+R from anywhere while AuraShell is running',
+  'Closing the app',
+  'Starting it again after a crash: it finds the saved snapshot and restores right away',
+];
+
+const promises = [
+  {
+    title: 'A snapshot first',
+    body: 'Before a pack changes anything, AuraShell saves a copy of your current settings.',
+  },
+  {
+    title: 'No Explorer hacks',
+    body: 'Packs use documented per-user Windows settings and AuraShell’s own click-through overlay. Nothing is injected into Explorer.',
+  },
+  {
+    title: 'Out of the way in games',
+    body: 'Click effects pause while a full-screen game, video or presentation is running.',
+  },
+];
+---
+
+<section class="section restore" id="restore" aria-labelledby="restore-title">
+  <div class="container inner">
+    <div class="keys" aria-hidden="true">
+      <kbd>Ctrl</kbd><span>+</span><kbd>Alt</kbd><span>+</span><kbd class="r">R</kbd>
+    </div>
+    <div>
+      <div class="section-head">
+        <h2 id="restore-title">Your desktop is always one keypress away</h2>
+        <p>Theme packs should be fun to try, never a reason to worry. Any of these puts everything back:</p>
+      </div>
+      <ul class="ways">
+        {ways.map((w) => <li>{w}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="promises">
+      {
+        promises.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .restore {
+    background: var(--color-bg-deep);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .keys {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.6vw, 16px);
+    flex-wrap: wrap;
+    padding: clamp(32px, 5vw, 64px) var(--space-4);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .keys span {
+    font-size: 28px;
+    color: var(--color-text-tertiary);
+  }
+
+  .keys kbd {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: var(--fw-semibold);
+    padding: 0.5em 0.75em;
+    border-radius: 14px;
+    border-bottom-width: 5px;
+    min-width: 2.4em;
+    text-align: center;
+  }
+
+  .keys .r {
+    border-color: var(--color-accent);
+    color: var(--color-accent-soft);
+    box-shadow: 0 0 30px rgba(157, 123, 255, 0.35);
+  }
+
+  .ways {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-left: 1.2em;
+    color: var(--color-text-secondary);
+    font-size: var(--fs-body-lg);
+  }
+
+  .ways li::marker {
+    color: var(--color-accent);
+  }
+
+  .promises {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-10);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .promises li {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .promises h3 {
+    font-size: var(--fs-h3);
+    margin-bottom: var(--space-2);
+  }
+
+  .promises p {
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .inner,
+    .promises {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

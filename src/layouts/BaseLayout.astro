@@ -13,7 +13,7 @@ export interface Props {
 
 const {
   title,
-  description = 'Free, open-source Windows 11 customization suite — audio visualizer, icon changer, taskbar animations, and workspace theming.',
+  description = 'AuraShell is a Windows 11 app in development for full-desktop theme packs: cursor, click effects, window borders, icons and sounds, applied in one click and undone just as fast.',
   pathname = '',
 } = Astro.props;
 
@@ -24,7 +24,7 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}/og-image.png`.replace(/\/+/
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,6 +34,7 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}/og-image.png`.replace(/\/+/
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
+    <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.ico`.replace(/\/+/g, '/')} sizes="any" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`.replace(/\/+/g, '/')} />
 
     <!-- Open Graph -->
@@ -50,22 +51,11 @@ const ogImage = new URL(`${import.meta.env.BASE_URL}/og-image.png`.replace(/\/+/
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3f3" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1c1c" />
+    <meta name="theme-color" content="#0b0a12" />
 
-    {/* Anti-FOUC: set theme before <body> renders */}
-    <script is:inline>
-      (function () {
-        try {
-          const stored = localStorage.getItem('aura-theme');
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
-          document.documentElement.dataset.theme = theme;
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-      })();
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

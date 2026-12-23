@@ -1,0 +1,116 @@
+---
+// Flat wallpaper-style art for one pack. Original shapes only.
+import type { Pack } from '../data/packs';
+
+export interface Props {
+  pack: Pack;
+  class?: string;
+}
+const { pack, class: className = '' } = Astro.props;
+const [sky, far, near, sun] = pack.colors;
+
+// Deterministic "random" so builds are stable.
+const rand = (seed: number) => {
+  let s = seed;
+  return () => {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+};
+const r = rand(pack.id.length * 97);
+const stars = Array.from({ length: 26 }, () => ({ x: r() * 160, y: r() * 52, s: 0.3 + r() * 0.7 }));
+
+// Deep Mine: a stepped block skyline.
+const blocks: { x: number; y: number; c: string }[] = [];
+if (pack.id === 'deep-mine') {
+  const heights = [6, 6, 5, 5, 5, 4, 4, 5, 6, 6, 7, 7, 6, 5, 5, 4];
+  heights.forEach((h, i) => {
+    for (let row = 0; row < h; row++) {
+      const y = 100 - (row + 1) * 10;
+      const top = row === h - 1;
+      const ore = !top && r() < 0.14;
+      blocks.push({ x: i * 10, y, c: top ? near : ore ? (r() < 0.5 ? sun : '#5fe0e6') : row < 2 ? '#3a3a40' : far });
+    }
+  });
+}
+---
+
+<svg class:list={['pack-art', className]} viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="160" height="100" fill={sky} />
+  {
+    pack.id === 'knights' && (
+      <>
+        <rect width="80" height="100" fill="#2a0a12" />
+        <rect x="80" width="80" height="100" fill="#0a1430" />
+        {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.s * 0.6} fill="#f3efff" opacity="0.7" />)}
+        <path d="M0 100V70L40 60L80 66V100Z" fill={far} />
+        <path d="M80 100V64L120 56L160 68V100Z" fill={near} />
+        <rect x="79.2" y="0" width="1.6" height="100" fill="#fff" opacity="0.55" />
+        <circle cx="80" cy="30" r="9" fill={sun} />
+      </>
+    )
+  }
+  {
+    pack.id === 'deep-mine' && (
+      <>
+        <circle cx="128" cy="22" r="9" fill={sun} />
+        {blocks.map((b) => <rect x={b.x} y={b.y} width="10" height="10" fill={b.c} stroke="#000" stroke-opacity="0.25" stroke-width="0.6" />)}
+      </>
+    )
+  }
+  {
+    pack.id === 'neon-tide' && (
+      <>
+        <circle cx="116" cy="30" r="13" fill={sun} />
+        <path d="M0 100V62L30 54L60 60L90 48L120 56L160 46V100Z" fill={far} />
+        <rect y="70" width="160" height="30" fill={sky} />
+        {[74, 80, 86, 92].map((y, i) => (
+          <rect x={20 + i * 14} y={y} width={60 - i * 8} height="1.2" fill={i % 2 ? sun : near} opacity={0.8 - i * 0.12} />
+        ))}
+        <rect y="69" width="160" height="1.2" fill={near} />
+      </>
+    )
+  }
+  {
+    pack.id === 'paper-garden' && (
+      <>
+        <circle cx="116" cy="30" r="12" fill={far} opacity="0.9" />
+        <path d="M0 100V60C30 48 60 54 90 62S140 66 160 54V100Z" fill={far} opacity="0.55" />
+        <path d="M0 100V72C40 60 80 64 110 74S150 78 160 70V100Z" fill={near} />
+        <path d="M0 100V86C40 80 90 84 160 82V100Z" fill="#4f7a4c" />
+      </>
+    )
+  }
+  {
+    pack.id === 'ember-forge' && (
+      <>
+        <circle cx="116" cy="34" r="22" fill={sun} opacity="0.12" />
+        <circle cx="116" cy="34" r="12" fill={sun} />
+        <path d="M0 100V58L40 46L70 56L110 36L160 50V100Z" fill={far} />
+        <path d="M0 100V78L50 70L90 76L160 62V100Z" fill="#2a0f06" />
+        {stars.slice(0, 12).map((s) => <rect x={s.x} y={50 + s.y * 0.5} width="0.9" height="0.9" fill={near} />)}
+      </>
+    )
+  }
+  {
+    pack.id === 'starlit' && (
+      <>
+        {stars.map((s) => <circle cx={s.x} cy={s.y} r={s.s * 0.7} fill={sun} opacity="0.85" />)}
+        <path d="M18 18L34 10L52 22L66 14" fill="none" stroke={sun} stroke-width="0.4" opacity="0.6" />
+        <circle cx="120" cy="28" r="11" fill={sun} />
+        <circle cx="124" cy="25" r="9" fill={sky} />
+        <path d="M0 100V70L40 62L80 68L120 58L160 66V100Z" fill={far} />
+        <path d="M96 70h20v-8a10 10 0 0 0-20 0z" fill={near} />
+        <rect x="104" y="48" width="3" height="10" fill={near} transform="rotate(-30 105 53)" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .pack-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
