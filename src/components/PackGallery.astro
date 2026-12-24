@@ -1,0 +1,168 @@
+---
+import { packs, statusLabel } from '../data/packs';
+import PackArt from './PackArt.astro';
+---
+
+<section class="section packs" id="packs" aria-labelledby="packs-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="packs-title">Six original packs, two already running</h2>
+      <p>
+        Every pack here is drawn from scratch for AuraShell. Knights of the Divide and Deep Mine work on a real Windows
+        desktop in the test build. The other four are designs waiting their turn.
+      </p>
+    </div>
+
+    <ul class="grid">
+      {
+        packs.map((p) => (
+          <li class="card">
+            <div class="art">
+              <PackArt pack={p} />
+              <span class:list={['status', p.status === 'test' ? 'status--live' : 'status--concept']}>{statusLabel[p.status]}</span>
+            </div>
+            <div class="content">
+              <div class="title-row">
+                <h3>{p.name}</h3>
+                <span class="mood">{p.mood}</span>
+              </div>
+              <p>{p.blurb}</p>
+              <ul class="parts" aria-label={`What ${p.name} changes`}>
+                {p.parts.map((part) => <li>{part}</li>)}
+              </ul>
+              <button class="try" type="button" data-preview={p.id}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+                Try the click effect
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-preview]').forEach((b) => {
+    b.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('aura:preview-pack', { detail: b.dataset.preview }));
+    });
+  });
+</script>
+
+<style>
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--duration-normal) var(--ease-out), border-color var(--duration-normal);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+  }
+
+  .art {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  .art .status {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    backdrop-filter: blur(8px);
+    background-color: rgba(11, 10, 18, 0.72);
+  }
+
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+  }
+
+  .mood {
+    font-size: var(--fs-small);
+    color: var(--color-text-tertiary);
+  }
+
+  .content p {
+    font-size: 15px;
+  }
+
+  .parts {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .parts li {
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  .try {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    margin-left: -14px;
+    border-radius: var(--radius-md);
+    color: var(--color-accent-soft);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-semibold);
+  }
+
+  .try:hover {
+    background: var(--color-accent-tint);
+    color: var(--color-text);
+  }
+
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

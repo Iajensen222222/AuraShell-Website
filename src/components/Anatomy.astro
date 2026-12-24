@@ -1,0 +1,156 @@
+---
+// "What's in a pack": the layers a pack can change, with honest status.
+type Status = 'test' | 'planned';
+const layers: { name: string; detail: string; status: Status; color: string }[] = [
+  { name: 'Cursor', detail: 'A themed pointer, like a blade or a pick, that can change with the side of the screen.', status: 'test', color: '#ff3b4e' },
+  { name: 'Click effects', detail: 'A slash, a burst of blocks or sparks where you click. Drawn in a click-through overlay.', status: 'test', color: '#f5b13d' },
+  { name: 'Sounds', detail: 'Short, quiet sounds on click. Easy to switch off per pack.', status: 'test', color: '#4cd129' },
+  { name: 'Window borders', detail: 'Coloured borders on your open windows, even split colours by screen side.', status: 'test', color: '#00f2ff' },
+  { name: 'Wallpaper and Recycle Bin', detail: 'A pack can bring a wallpaper and a Recycle Bin icon, or leave yours alone.', status: 'test', color: '#3d7bff' },
+  { name: 'Desktop icons', detail: 'Tinting icons by side and swapping folder art.', status: 'planned', color: '#9d7bff' },
+  { name: 'Your own art', detail: 'Import your own cursor, sounds and pictures to build a pack.', status: 'planned', color: '#c9b8ff' },
+];
+---
+
+<section class="section anatomy" id="anatomy" aria-labelledby="anatomy-title">
+  <div class="container inner">
+    <div class="stack" aria-hidden="true">
+      {
+        layers.map((l, i) => (
+          <div class="layer" style={`--i:${i};--c:${l.color}`}>
+            <span>{l.name}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <div>
+      <div class="section-head">
+        <h2 id="anatomy-title">One pack, every layer of the desktop</h2>
+        <p>A pack is a bundle of small changes that only make sense together. Here is what one can touch.</p>
+      </div>
+      <ul class="list">
+        {
+          layers.map((l) => (
+            <li>
+              <span class="swatch" style={`background:${l.color}`} aria-hidden="true" />
+              <div>
+                <h3>{l.name}</h3>
+                <p>{l.detail}</p>
+              </div>
+              <span class:list={['status', l.status === 'test' ? 'status--live' : 'status--planned']}>
+                {l.status === 'test' ? 'In the test build' : 'Planned'}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .anatomy {
+    background: var(--color-bg-deep);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .stack {
+    position: relative;
+    height: 520px;
+    perspective: 1200px;
+  }
+
+  .layer {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: calc(var(--i) * 62px);
+    height: 120px;
+    border-radius: 16px;
+    border: 1.5px solid var(--c);
+    background: color-mix(in srgb, var(--c) 12%, #0e0c16);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--c) 25%, transparent), 0 18px 30px rgba(0, 0, 0, 0.5);
+    transform: rotateX(58deg) rotateZ(-32deg);
+    transform-origin: center;
+    display: flex;
+    align-items: flex-start;
+    padding: 14px 18px;
+  }
+
+  .layer span {
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 15px;
+    color: #fff;
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    align-items: start;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .list li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-top: 6px;
+  }
+
+  .list h3 {
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+
+  .list p {
+    font-size: 15px;
+  }
+
+  @media (max-width: 900px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stack {
+      height: 420px;
+      max-width: 440px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .layer {
+      top: calc(var(--i) * 46px);
+      height: 100px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .list li {
+      grid-template-columns: 12px minmax(0, 1fr);
+    }
+    .list .status {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+</style>

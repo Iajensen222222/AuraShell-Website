@@ -1,0 +1,115 @@
+---
+const githubURL = 'https://github.com/Iajensen222222/AuraShell';
+const faqs = [
+  {
+    q: 'Can I download it?',
+    a: 'Not yet. AuraShell is in development and there is no public download. Follow the project on GitHub to hear when a first preview is ready.',
+  },
+  {
+    q: 'Does it replace my wallpaper app?',
+    a: 'No. AuraShell is about everything around the wallpaper. Some packs bring a wallpaper of their own, and you can switch it off and keep yours.',
+  },
+  {
+    q: 'Is it safe to try on my main PC?',
+    a: 'Packs only use documented per-user Windows settings and AuraShell’s own overlay windows. A snapshot is saved before anything changes, and Ctrl+Alt+R puts it all back.',
+  },
+  {
+    q: 'Will it slow down my games?',
+    a: 'Click effects pause while a full-screen game, video or presentation is running. The goal is for AuraShell to use under 1% CPU when nothing is animating.',
+  },
+  {
+    q: 'Can I make my own pack?',
+    a: 'That is planned. The idea is a pack editor where you bring your own cursor, sounds and pictures. It is not built yet.',
+  },
+  {
+    q: 'Will it cost money?',
+    a: 'Nothing is for sale, and pricing has not been decided yet. This page will say so clearly before anything changes.',
+  },
+  {
+    q: 'Which versions of Windows?',
+    a: 'AuraShell is built and tested on Windows 11. Windows 10 has not been tested.',
+  },
+];
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container inner">
+    <div class="section-head">
+      <h2 id="faq-title">Questions</h2>
+      <p>
+        Something missing? Ask on <a href={`${githubURL}/issues`} target="_blank" rel="noopener noreferrer">GitHub</a>.
+      </p>
+    </div>
+    <div class="list">
+      {
+        faqs.map((f) => (
+          <details>
+            <summary>
+              <span>{f.q}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 60px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: var(--fw-semibold);
+    font-size: 18px;
+    color: var(--color-text);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary svg {
+    flex: none;
+    color: var(--color-accent-soft);
+    transition: transform var(--duration-normal) var(--ease-out);
+  }
+
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  details p {
+    padding-bottom: var(--space-5);
+    font-size: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

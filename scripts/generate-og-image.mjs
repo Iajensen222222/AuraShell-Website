@@ -2,8 +2,7 @@
 //
 // Run with: npm run gen:og
 //
-// The image is composed as a single SVG (gradient background + diamond mark +
-// wordmark + tagline + subtitle) and rasterized to PNG by `sharp`. Re-run any
+// The image is composed as a single SVG (eclipse ring + wordmark + headline) and rasterized to PNG by `sharp`. Re-run any
 // time the brand or tagline changes.
 
 import sharp from 'sharp';
@@ -17,77 +16,39 @@ const outPath = resolve(here, '..', 'public', 'og-image.png');
 const W = 1280;
 const H = 640;
 
+const FONT = "Space Grotesk, Segoe UI Variable Display, Segoe UI, system-ui, sans-serif";
+const BODY = "Inter, Segoe UI Variable, Segoe UI, system-ui, sans-serif";
+
+// Eclipse look: near-black violet ground with the icon's eclipse ring on the right.
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1f1f23"/>
-      <stop offset="100%" stop-color="#0c0c14"/>
+    <linearGradient id="ring" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#00f2ff"/>
+      <stop offset="0.38" stop-color="#4cd129"/>
+      <stop offset="0.7" stop-color="#9d7bff"/>
+      <stop offset="1" stop-color="#b57bff"/>
     </linearGradient>
-
-    <radialGradient id="aurora1" cx="0.78" cy="0.25" r="0.55">
-      <stop offset="0%" stop-color="#4cc2ff" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#4cc2ff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="aurora2" cx="0.92" cy="0.75" r="0.55">
-      <stop offset="0%" stop-color="#9c52ff" stop-opacity="0.45"/>
-      <stop offset="60%" stop-color="#9c52ff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="aurora3" cx="0.55" cy="1" r="0.6">
-      <stop offset="0%" stop-color="#0067c0" stop-opacity="0.35"/>
-      <stop offset="60%" stop-color="#0067c0" stop-opacity="0"/>
-    </radialGradient>
-
-    <linearGradient id="diamond" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0067c0"/>
-      <stop offset="100%" stop-color="#4cc2ff"/>
-    </linearGradient>
-
-    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.35"/>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
     </filter>
   </defs>
 
-  <rect width="${W}" height="${H}" fill="url(#bg)"/>
-  <rect width="${W}" height="${H}" fill="url(#aurora1)"/>
-  <rect width="${W}" height="${H}" fill="url(#aurora2)"/>
-  <rect width="${W}" height="${H}" fill="url(#aurora3)"/>
+  <rect width="${W}" height="${H}" fill="#0b0a12"/>
 
-  <!-- Subtle inner border -->
-  <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
-
-  <!-- Diamond brand mark, top-left -->
-  <g transform="translate(80, 92)" filter="url(#softShadow)">
-    <path d="M28 0 L56 28 L28 56 L0 28 Z" fill="url(#diamond)"/>
-    <path d="M28 14 L42 28 L28 42 L14 28 Z" fill="#ffffff" fill-opacity="0.92"/>
+  <g transform="translate(1010, 320)">
+    <circle r="250" fill="none" stroke="url(#ring)" stroke-width="56" opacity="0.55" filter="url(#glow)"/>
+    <circle r="250" fill="none" stroke="url(#ring)" stroke-width="8"/>
+    <circle r="245" fill="#050506"/>
   </g>
 
-  <!-- Wordmark -->
-  <text x="160" y="135" font-family="Segoe UI Variable Display, Segoe UI Variable, Segoe UI, system-ui, sans-serif"
-        font-size="36" font-weight="600" fill="#ffffff" letter-spacing="-0.5">AuraShell</text>
+  <text x="80" y="130" font-family="${FONT}" font-size="34" font-weight="600" fill="#ece9f6">AuraShell</text>
 
-  <!-- Tagline -->
-  <text x="80" y="280" font-family="Segoe UI Variable Display, Segoe UI Variable, Segoe UI, system-ui, sans-serif"
-        font-size="72" font-weight="600" fill="#ffffff" letter-spacing="-2">Customize every pixel</text>
-  <text x="80" y="365" font-family="Segoe UI Variable Display, Segoe UI Variable, Segoe UI, system-ui, sans-serif"
-        font-size="72" font-weight="600" fill="#ffffff" letter-spacing="-2">of Windows 11.</text>
+  <text x="80" y="270" font-family="${FONT}" font-size="70" font-weight="700" fill="#ffffff" letter-spacing="-2">Theme your whole</text>
+  <text x="80" y="350" font-family="${FONT}" font-size="70" font-weight="700" fill="#ffffff" letter-spacing="-2">desktop, not just</text>
+  <text x="80" y="430" font-family="${FONT}" font-size="70" font-weight="700" fill="#ffffff" letter-spacing="-2">the wallpaper.</text>
 
-  <!-- Subtitle -->
-  <text x="80" y="430" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif"
-        font-size="26" font-weight="400" fill="#ffffff" fill-opacity="0.7">Free. Open source. No telemetry.</text>
-
-  <!-- Bottom-left URL -->
-  <text x="80" y="${H - 80}" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif"
-        font-size="20" font-weight="500" fill="#ffffff" fill-opacity="0.55"
-        letter-spacing="0.5">iajensen222222.github.io/AuraShell-Website</text>
-
-  <!-- Bottom-right kind chip -->
-  <g transform="translate(${W - 220}, ${H - 110})">
-    <rect width="160" height="44" rx="22" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
-    <text x="80" y="29" font-family="Segoe UI Variable, Segoe UI, system-ui, sans-serif"
-          font-size="16" font-weight="600" fill="#4cc2ff" text-anchor="middle"
-          letter-spacing="1.5">WINDOWS 11</text>
-  </g>
+  <text x="80" y="510" font-family="${BODY}" font-size="26" fill="#b9b3cc">Theme packs for Windows 11. In development.</text>
 </svg>`;
 
 await mkdir(dirname(outPath), { recursive: true });

@@ -1,0 +1,40 @@
+---
+// The icon's eclipse ring, drawn large as a backdrop. Decorative only.
+export interface Props {
+  size?: string;
+  class?: string;
+}
+const { size = '640px', class: className = '' } = Astro.props;
+const id = `ring-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={['eclipse-ring', className]}
+  style={`--ring-size:${size}`}
+  viewBox="0 0 400 400"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={`${id}-g`} x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#00f2ff" />
+      <stop offset="0.38" stop-color="#4cd129" />
+      <stop offset="0.7" stop-color="#9d7bff" />
+      <stop offset="1" stop-color="#b57bff" />
+    </linearGradient>
+    <filter id={`${id}-blur`} x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+  </defs>
+  <circle cx="200" cy="200" r="150" fill="none" stroke={`url(#${id}-g)`} stroke-width="34" opacity="0.55" filter={`url(#${id}-blur)`} />
+  <circle cx="200" cy="200" r="150" fill="none" stroke={`url(#${id}-g)`} stroke-width="5" />
+  <circle cx="200" cy="200" r="147" fill="#050506" />
+</svg>
+
+<style>
+  .eclipse-ring {
+    width: var(--ring-size);
+    height: var(--ring-size);
+    max-width: none;
+    pointer-events: none;
+  }
+</style>

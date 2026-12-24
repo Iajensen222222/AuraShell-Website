@@ -16,6 +16,8 @@ const releases = defineCollection({
     date: z.string(),
     title: z.string(),
     prerelease: z.boolean().default(false),
+    /** True only when a matching GitHub Release (tag v<version>) exists. */
+    published: z.boolean().default(false),
   }),
 });
 

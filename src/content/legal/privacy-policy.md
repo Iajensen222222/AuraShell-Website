@@ -1,76 +1,47 @@
 ---
 title: Privacy policy
-updated: "2026-05-14"
+updated: "2026-12-23"
 ---
 
-## Overview
+AuraShell changes how your Windows desktop looks. It runs on your PC and does **not** collect, send or sell personal information. There are no ads, no account and no analytics.
 
-AuraShell is a Windows 11 desktop customization utility. This policy describes what system access the app uses, what data it stores, and how you can remove it completely.
+## What stays on your PC
 
-**Summary**: AuraShell does not collect, transmit, or sell any personal data. Everything it stores stays on your local machine.
+AuraShell keeps these files in your user folder, under `%LOCALAPPDATA%\AuraShell\`. None of them leave your PC.
 
----
+- **Your chosen pack and settings**, so AuraShell remembers what you picked.
+- **A backup of your original Windows look**, such as your wallpaper and Recycle Bin icon settings, saved before a pack changes anything. Restore uses it to put everything back.
+- **A log file** for troubleshooting. It records events and error codes, not personal information.
 
-## What System Access AuraShell Uses
+## What AuraShell changes in Windows
 
-| Access | Purpose | Required? |
-|---|---|---|
-| WASAPI audio loopback | Capture system audio for the real-time audio visualizer | Optional (visualizer feature only) |
-| Win32 window enumeration | Detect taskbar and desktop window handles for animations | Yes |
-| Registry (`HKCU\Software\AuraShell`) | Store your customization preferences and theme settings | Yes |
-| File system (`%LOCALAPPDATA%\AuraShell\`) | Store config files, logs, and theme cache | Yes |
-| Named pipe IPC | Communication between the main app and the optional elevated service | Optional (service feature only) |
-| Optional elevated service (`AuraShellService.exe`) | Apply system-level shell modifications that require admin privileges | Optional |
+When you apply a pack, AuraShell changes per-user Windows settings only: your cursor, your wallpaper (if the pack has one and you keep it on), the Recycle Bin icon and the colour of window borders. It draws click effects in its own see-through overlay window. It doesn't inject code into Explorer or other apps, and it doesn't need administrator rights.
 
-AuraShell does **not**:
-- Access the internet or make any network connections
-- Read your files, documents, or personal data
-- Record audio for any purpose other than real-time visualization (audio is never saved to disk)
-- Transmit any data to the developer or any third party
+Restore, closing AuraShell, or pressing **Ctrl+Alt+R** puts these settings back. If AuraShell closes unexpectedly, it restores them the next time it starts.
 
----
+## What AuraShell reads
 
-## What Data Is Stored Locally
+AuraShell watches mouse clicks and the cursor position **only** to draw click effects where you click. Clicks are not recorded, saved or sent anywhere. It also checks whether a full-screen game, video or presentation is running so it can pause effects.
 
-All data stored by AuraShell lives in two locations on your computer:
+AuraShell does not read your files, documents, keystrokes or the contents of your windows, and it makes no network connections.
 
-**`%LOCALAPPDATA%\AuraShell\`**
-- `config.json` — Your settings and preferences (theme, feature toggles, window positions)
-- `themes\` — Theme files you have applied or downloaded
-- `logs\aurashell.log` — Application logs for debugging (rotated, max 50 MB total). Logs contain timestamps, feature events, and error codes — no personal information.
+## Removing everything
 
-**`HKCU\Software\AuraShell`** (Windows Registry)
-- Shortcut icon paths and taskbar customization state
-- These values are backed up before modification and can be restored via the app's "Restore Defaults" feature or by uninstalling
+1. Click **Restore** in AuraShell so your desktop is back to how it was.
+2. Uninstall AuraShell.
+3. Delete the `%LOCALAPPDATA%\AuraShell\` folder if it is still there.
 
----
+## Children's privacy
 
-## How to Remove All Data
+AuraShell has no accounts, sign-in or data submission of any kind, and does not knowingly collect information from anyone, including children under 13.
 
-### Using the Uninstaller (recommended)
-Run the AuraShell uninstaller from Settings → Apps or the Start Menu shortcut. It will remove all registry keys and application files.
+## Changes to this policy
 
-### Manual removal
-1. Delete `%LOCALAPPDATA%\AuraShell\` (the entire folder)
-2. Open Registry Editor and delete `HKEY_CURRENT_USER\Software\AuraShell`
-
----
-
-## Children's Privacy
-
-AuraShell does not knowingly collect any information from children under 13. The app contains no user accounts, sign-in flows, or data submission of any kind.
-
----
-
-## Changes to This Policy
-
-If this policy changes materially, the updated version will be posted to the AuraShell website with a new "Last updated" date. Given that AuraShell does not collect user contact information, we cannot notify users directly.
-
----
+If AuraShell adds a feature that sends data, such as buying an upgrade or sharing packs, this page will be updated first, and the feature will ask before it sends anything. Changes are posted here with a new "Last updated" date.
 
 ## Contact
 
-Questions about this privacy policy? Open an issue on GitHub or email the developer.
+Questions about this policy? Open an issue on GitHub or email the developer.
 
 **GitHub**: https://github.com/Iajensen222222/AuraShell  
 **Email**: iajensen@icloud.com

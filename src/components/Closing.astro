@@ -1,0 +1,48 @@
+---
+import EclipseRing from './EclipseRing.astro';
+const githubURL = 'https://github.com/Iajensen222222/AuraShell';
+---
+
+<section class="closing" aria-labelledby="closing-title">
+  <EclipseRing class="closing-ring" size="min(760px, 160vw)" />
+  <div class="container inner">
+    <h2 id="closing-title">Be there for the first preview</h2>
+    <p>Watch the repository on GitHub to follow along as AuraShell grows from a test build into a real app.</p>
+    <a class="btn btn--primary" href={githubURL} target="_blank" rel="noopener noreferrer">Watch on GitHub</a>
+  </div>
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(96px, 14vw, 180px);
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .closing :global(.closing-ring) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  h2 {
+    font-size: var(--fs-h1);
+    max-width: 14ch;
+  }
+
+  p {
+    font-size: var(--fs-body-lg);
+    max-width: 44ch;
+  }
+</style>

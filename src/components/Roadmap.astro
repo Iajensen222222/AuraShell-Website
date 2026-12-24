@@ -1,0 +1,111 @@
+---
+const columns = [
+  {
+    title: 'Working now',
+    note: 'In the Windows test build',
+    tone: 'live',
+    items: [
+      'Pack engine with apply and one-press restore',
+      'Knights of the Divide and Deep Mine packs',
+      'Eclipse app home with live pack preview',
+      'Try for 30 seconds and Customize',
+    ],
+  },
+  {
+    title: 'Next',
+    note: 'Being designed or built',
+    tone: 'concept',
+    items: [
+      'Tray icon with a quick pack switcher',
+      'Packs saved as files you can share',
+      'Desktop icons tinted by screen side',
+      'Neon Tide, Paper Garden, Ember Forge and Starlit Observatory',
+    ],
+  },
+  {
+    title: 'Later',
+    note: 'Ideas we want to get to',
+    tone: 'planned',
+    items: [
+      'A pack editor for your own cursors, sounds and art',
+      'Schedules that switch packs by time of day',
+      'A public preview download',
+    ],
+  },
+];
+---
+
+<section class="section" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="roadmap-title">Where AuraShell is today</h2>
+      <p>AuraShell is early. This is the honest state of things, and it will change as the app grows.</p>
+    </div>
+    <div class="cols">
+      {
+        columns.map((c) => (
+          <div class:list={['col', `col--${c.tone}`]}>
+            <div class="col-head">
+              <h3>{c.title}</h3>
+              <span class:list={['status', `status--${c.tone}`]}>{c.note}</span>
+            </div>
+            <ul>
+              {c.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .col {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    padding: var(--space-5);
+    border-top: 3px solid var(--tone);
+  }
+
+  .col--live { --tone: var(--color-live); }
+  .col--concept { --tone: var(--color-accent); }
+  .col--planned { --tone: var(--color-border-strong); }
+
+  .col-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  h3 {
+    font-size: var(--fs-h3);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-left: 1.1em;
+    color: var(--color-text-secondary);
+    font-size: 15px;
+  }
+
+  li::marker {
+    color: var(--tone);
+  }
+
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
